@@ -1,0 +1,30 @@
+body {
+    background: #f3f6fb;
+}
+
+.admin-shell {
+    min-height: 100vh;
+}
+
+.sidebar {
+    min-height: 100vh;
+    background: #0f172a;
+}
+
+.sidebar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    display: block;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.4rem;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.billing-card {
+    max-width: 640px;
+}
