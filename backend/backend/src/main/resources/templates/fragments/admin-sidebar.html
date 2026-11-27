@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside th:fragment="sidebar(activePage)" class="sidebar bg-dark text-white p-3 vh-100">
+
+    <!-- Title -->
+    <h5 class="mb-4 fw-bold">Uniform Admin</h5>
+
+    <!-- Logged User -->
+    <div class="small mb-4 text-light"
+         th:text="'User: ' + (${loggedInUsername} != null ? ${loggedInUsername} : 'Admin')">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav flex-column gap-2">
+
+        <a class="nav-link text-white"
+           th:classappend="${activePage == 'dashboard'} ? ' active fw-bold bg-primary rounded px-2'"
+           th:href="@{/admin/dashboard}">
+            Dashboard
+        </a>
+
+        <a class="nav-link text-white"
+           th:classappend="${activePage == 'schools'} ? ' active fw-bold bg-primary rounded px-2'"
+           th:href="@{/admin/schools}">
+            Schools
+        </a>
+
+        <a class="nav-link text-white"
+           th:classappend="${activePage == 'items'} ? ' active fw-bold bg-primary rounded px-2'"
+           th:href="@{/admin/items}">
+            Items
+        </a>
+
+        <a class="nav-link text-white"
+           th:classappend="${activePage == 'sizes'} ? ' active fw-bold bg-primary rounded px-2'"
+           th:href="@{/admin/sizes}">
+            Sizes & Prices
+        </a>
+
+        <a class="nav-link text-white"
+           th:classappend="${activePage == 'stock'} ? ' active fw-bold bg-primary rounded px-2'"
+           th:href="@{/admin/stock}">
+            Stock
+        </a>
+
+        <a class="nav-link text-white"
+           th:classappend="${activePage == 'reports'} ? ' active fw-bold bg-primary rounded px-2'"
+           th:href="@{/admin/reports}">
+            Reports
+        </a>
+
+        <hr class="bg-light"/>
+
+        <a class="nav-link text-danger fw-semibold"
+           th:href="@{/logout}">
+            Logout
+        </a>
+
+    </nav>
+
+</aside>
+
+</body>
+</html>
