@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css?v=admin-ui-v2" th:href="@{/css/app.css(v='admin-ui-v2')}">
+    <style>
+        body.login-view-body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(103, 163, 255, 0.22), transparent 28%),
+                linear-gradient(135deg, #eef4ff 0%, #f7faff 100%);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: #11284b;
+        }
+
+        .login-view {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .login-panel {
+            width: 100%;
+            max-width: 980px;
+            min-height: 560px;
+            display: flex;
+            background: #ffffff;
+            border: 1px solid #d9e6ff;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(38, 84, 160, 0.16);
+        }
+
+     .login-brand {
+    position: relative;
+    flex: 1 1 52%;
+    overflow: hidden;
+
+    background-image: url('/images/school.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: #ffffff;
+}
+
+        .login-blob {
+            position: absolute;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .login-blob.one {
+            width: 320px;
+            height: 320px;
+            top: -120px;
+            left: -70px;
+        }
+
+        .login-blob.two {
+            width: 260px;
+            height: 260px;
+            bottom: -100px;
+            left: -40px;
+        }
+
+        .login-blob.three {
+            width: 180px;
+            height: 180px;
+            top: 70px;
+            right: -40px;
+        }
+
+        .login-brand-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+        }
+
+        .login-brand-tag {
+            display: inline-block;
+            width: fit-content;
+            margin-bottom: 18px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .login-brand h1 {
+            margin: 0 0 16px;
+            font-size: 44px;
+            font-weight: 800;
+            line-height: 1.06;
+        }
+
+        .login-brand p {
+            max-width: 320px;
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .login-form-side {
+            flex: 1 1 48%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 44px;
+            background: #ffffff;
+        }
+
+        .login-form-card {
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .login-kicker {
+            margin: 0 0 8px;
+            color: #327cff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .login-form-card h2 {
+            margin: 0 0 10px;
+            font-size: 36px;
+            font-weight: 800;
+            color: #14284a;
+        }
+
+        .login-note {
+            margin: 0 0 28px;
+            color: #6f7f99;
+            line-height: 1.6;
+        }
+
+        .login-field {
+            margin-bottom: 18px;
+        }
+
+        .login-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1d3964;
+        }
+
+        .login-field input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px;
+            border: 1px solid #d4e3ff;
+            border-radius: 14px;
+            background: #f7faff;
+            color: #10203b;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .login-field input:focus {
+            border-color: #4d90ff;
+            box-shadow: 0 0 0 4px rgba(77, 144, 255, 0.14);
+        }
+
+        .login-button {
+            width: 100%;
+            height: 54px;
+            margin-top: 8px;
+            border: 0;
+            border-radius: 14px;
+            background: linear-gradient(90deg, #0b63e6 0%, #4597ff 100%);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 14px 28px rgba(41, 108, 214, 0.24);
+        }
+
+        .login-button:hover {
+            background: linear-gradient(90deg, #0959cf 0%, #398cff 100%);
+            color: #ffffff;
+        }
+
+        .login-demo {
+            margin-top: 18px;
+            color: #71829c;
+            font-size: 14px;
+        }
+
+        .login-demo strong {
+            color: #244977;
+        }
+
+        @media (max-width: 900px) {
+            .login-panel {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .login-brand {
+                min-height: 240px;
+            }
+
+            .login-brand-content {
+                padding: 28px;
+            }
+
+            .login-brand h1 {
+                font-size: 34px;
+            }
+
+            .login-form-side {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+<body class="login-view-body">
+<div class="login-view">
+    <div class="login-panel">
+        <div class="login-brand">
+            <div class="login-blob one"></div>
+            <div class="login-blob two"></div>
+            <div class="login-blob three"></div>
+            <div class="login-brand-content">
+                <h1>UNIQUE SCHOOL SHOP</h1>
+            </div>
+        </div>
+
+        <div class="login-form-side">
+            <div class="login-form-card">
+                <p class="login-kicker">Welcome Back</p>
+                <h2>User Login</h2>
+                <p class="login-note">Sign in to continue to your dashboard.</p>
+
+                <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+                <form method="post" th:action="@{/login}" autocomplete="off">
+                    <div class="login-field">
+                        <label for="username">Username</label>
+                        <input id="username" name="username" placeholder="Enter username" autocomplete="off" required>
+                    </div>
+                    <div class="login-field">
+                        <label for="password">Password</label>
+                        <input id="password" type="password" name="password" placeholder="Enter password" autocomplete="off" required>
+                    </div>
+                    <button class="login-button" type="submit">Login</button>
+                </form>
+
+                <div class="login-demo">
+                    <strong>Demo users:</strong> admin/Admin@123, emp/Emp@123
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

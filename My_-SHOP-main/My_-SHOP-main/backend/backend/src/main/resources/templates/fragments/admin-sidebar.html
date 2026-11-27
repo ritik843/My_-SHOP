@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside th:fragment="sidebar(activePage)" class="sidebar text-white vh-100">
+
+    <div class="admin-brand-wrap">
+        <div class="admin-brand-badge">Blue Admin</div>
+        <h5 class="admin-brand">Uniform Admin</h5>
+    </div>
+
+    <div class="admin-user-chip">
+        <span class="admin-user-chip-label">Signed In As</span>
+        <span class="admin-user-chip-value" th:text="${loggedInUsername} != null ? ${loggedInUsername} : 'Admin'"></span>
+    </div>
+
+    <nav class="nav flex-column gap-2 admin-nav">
+        <a class="nav-link admin-nav-link"
+           th:classappend="${activePage == 'dashboard'} ? ' active'"
+           th:href="@{/admin/dashboard}">
+            Dashboard
+        </a>
+
+        <a class="nav-link admin-nav-link"
+           th:classappend="${activePage == 'items'} ? ' active'"
+           th:href="@{/admin/items}">
+            Items
+        </a>
+
+        <a class="nav-link admin-nav-link"
+           th:classappend="${activePage == 'sizes'} ? ' active'"
+           th:href="@{/admin/sizes}">
+            Sizes & Prices
+        </a>
+
+        <a class="nav-link admin-nav-link"
+           th:classappend="${activePage == 'stock'} ? ' active'"
+           th:href="@{/admin/stock}">
+            Stock
+        </a>
+
+        <a class="nav-link admin-nav-link"
+           th:classappend="${activePage == 'reports'} ? ' active'"
+           th:href="@{/admin/reports}">
+            Reports
+        </a>
+
+        <hr class="admin-divider">
+
+        <a class="nav-link logout-link"
+           th:href="@{/logout}">
+            Logout
+        </a>
+    </nav>
+
+</aside>
+
+</body>
+</html>

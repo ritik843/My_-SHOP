@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Receipt</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css?v=employee-ui-v1" th:href="@{/css/app.css(v='employee-ui-v1')}">
+</head>
+
+<body>
+<div class="container py-4">
+    <div class="mb-3">
+        <h2>Unique School Shop</h2>
+        <div>Bill ID: <strong th:text="${bill.id}"></strong></div>
+    </div>
+
+    <div class="mb-3 p-3 border rounded">
+        <div class="row">
+            <div class="col-6">
+                <div><strong>Customer</strong></div>
+                <div th:text="${bill.customerName}"></div>
+            </div>
+            <div class="col-6">
+                <div><strong>Payment Mode</strong></div>
+                <div th:text="${bill.paymentMode}"></div>
+            </div>
+        </div>
+        <div class="row mt-3" th:if="${bill.paymentMode == 'CUSTOM'}">
+            <div class="col-6">
+                <div><strong>Cash Amount</strong></div>
+                <div th:text="${bill.cashAmount}"></div>
+            </div>
+            <div class="col-6">
+                <div><strong>Online Amount</strong></div>
+                <div th:text="${bill.onlineAmount}"></div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-6">
+                <div><strong>Mobile</strong></div>
+                <div th:text="${bill.customerMobile}"></div>
+            </div>
+            <div class="col-6">
+                <div><strong>Bill Date</strong></div>
+                <div th:text="${#temporals.format(bill.billDate, 'dd-MM-yyyy HH:mm')}"></div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-6">
+                <div><strong>School</strong></div>
+                <div th:text="${bill.school.schoolName}"></div>
+            </div>
+            <div class="col-6">
+                <div><strong>Employee</strong></div>
+                <div th:text="${bill.employee.username}"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive mb-3">
+        <table class="table table-borderless">
+            <thead>
+            <tr>
+                <th>Item</th>
+                <th>Size</th>
+                <th>Quantity</th>
+                <th>Price / Unit</th>
+                <th>Subtotal</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="it : ${billItems}">
+                <td th:text="${it.customItem != null ? it.customItem : (it.item != null ? it.item.itemName : '')}"></td>
+                <td th:text="${it.size != null ? it.size.sizeValue : '-'}"></td>
+                <td th:text="${it.quantity}"></td>
+                <td th:text="${it.unitPrice}"></td>
+                <td th:text="${it.subtotal}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="p-3 border rounded mb-3">
+        <div><strong>Receipt Total</strong></div>
+        <div>Rs. <strong th:text="${bill.totalAmount}"></strong></div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary" th:href="@{/employee/billing}">New Bill</a>
+        <button class="btn btn-primary" onclick="window.print()">Print Receipt</button>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Manage Items</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css?v=admin-ui-v2" th:href="@{/css/app.css(v='admin-ui-v2')}">
+
+    <style>
+        body {
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #212529;
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            width: calc(100% - 250px);
+        }
+    </style>
+</head>
+
+<body class="admin-page">
+
+<!-- Sidebar -->
+<div th:replace="~{fragments/admin-sidebar :: sidebar(activePage='items')}"></div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+    <h3>Manage Items</h3>
+
+    <!-- Alerts -->
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+    <!-- Form -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+
+            <h6 th:text="${editingItem} != null ? 'Edit Item' : 'Add Item'"></h6>
+
+            <form method="post" th:action="@{/admin/items/save}" class="row g-2">
+
+                <input type="hidden" name="id"
+                       th:value="${editingItem != null ? editingItem.id : ''}">
+
+                <div class="col-md-4">
+                    <select class="form-select" name="schoolId" required>
+                        <option value="">Select School</option>
+
+                        <option th:each="school : ${schools}"
+                                th:value="${school.id}"
+                                th:text="${school.schoolName}"
+                                th:selected="${editingItem != null and editingItem.school.id == school.id}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-5">
+                    <input class="form-control"
+                           name="itemName"
+                           required
+                           placeholder="Item name"
+                           th:value="${editingItem != null ? editingItem.itemName : ''}">
+                </div>
+
+                <div class="col-md-3">
+                    <button class="btn btn-primary w-100">Save</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-striped align-middle">
+
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>School</th>
+                    <th>Item</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="item : ${items}">
+                    <td th:text="${item.id}"></td>
+                    <td th:text="${item.school != null ? item.school.schoolName : 'No School'}"></td>
+                    <td th:text="${item.itemName}"></td>
+
+                    <td class="text-end">
+                        <div class="action-stack">
+                        <a class="btn btn-sm btn-outline-primary px-3"
+                           th:href="@{/admin/items(editId=${item.id})}">
+                            Edit
+                        </a>
+
+                        <!-- ✅ FINAL DELETE FORM (NO CSRF) -->
+                        <form th:action="@{/admin/items/{id}/delete(id=${item.id})}"
+                              method="post"
+                              style="display:inline;">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm px-3"
+                                    onclick="return confirm('Are you sure you want to delete this item?')">
+                                Delete
+                            </button>
+                        </form>
+                        </div>
+
+                    </td>
+                </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
